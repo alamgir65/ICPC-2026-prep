@@ -26,7 +26,6 @@ using namespace std;
 //Constants
 const long double pi= 3.141592653589793238;
 const ll MOD=1e9+7;
-const int N=1e5+2;
 
 //checks
 ll gcd(ll a, ll b){if (b == 0)return a;return gcd(b, a % b);} //__gcd
@@ -70,30 +69,29 @@ ll ncr(ll n, ll r)
     ll den = (factorial(r) * factorial(n - r)) % MOD;
     return mp[{ n, r }] = (num * modinv(den)) % MOD;
 }
-int n;
-vii a(N);
-int dp[N];
-int LCS(int i)
+string s,t;
+string dp[1003][1003];
+string LCS(int n,int m)
 {
-    if(i<0) return 0;
-    if(dp[i] != -1) return dp[i];
-    int lcs = 1;
-    for(int j=0;j<i;j++)
-    {
-        if(a[i] > a[j]) lcs = max(lcs,1 + LCS(j));
+    if(n<0 || m<0) return "";
+    //int lcs = (s[n]==t[m])? 1 : 0;
+    if(dp[n][m] != "$") return dp[n][m];
+    if(s[n] == t[m]) return dp[n][m] = LCS(n-1,m-1) + s[n];
+
+    if(LCS(n-1,m).size() > LCS(n,m-1).size()){
+        return dp[n][m] = LCS(n-1,m);
     }
-    return dp[i] = lcs;
+    return dp[n][m] = LCS(n,m-1);
 }
 void solve(){
-    memset(dp,-1,sizeof(dp));
-    cin>>n;
-    for(int i=0;i<n;i++) cin>>a[i];
-    int lcs = 0;
-    for(int i=0;i<n;i++)
-    {
-        lcs = max(lcs,LCS(i));
-    }
-    out(lcs)
+    for(int i=0;i<1003;i++)
+        for(int j=0;j<1003;j++)
+            dp[i][j]="$";
+
+    cin>>s>>t;
+    int n = s.size(), m = t.size();
+    string ans = LCS(n-1,m-1);
+    out(ans)
 }
 love{
     Alamgir
@@ -103,4 +101,3 @@ love{
     }
     return 0;
 }
-
